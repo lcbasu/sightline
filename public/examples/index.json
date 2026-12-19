@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cafe",
+    "title": "Bakery landing page",
+    "url": "/fixtures/cafe.html",
+    "findings": 8,
+    "rejected": 5,
+    "costUsd": 0.0020766,
+    "modelSource": "recording"
+  },
+  {
+    "id": "signup",
+    "title": "Bank sign-up form",
+    "url": "/fixtures/signup.html",
+    "findings": 6,
+    "rejected": 3,
+    "costUsd": 0.0017616,
+    "modelSource": "recording"
+  },
+  {
+    "id": "dashboard",
+    "title": "Ops status dashboard",
+    "url": "/fixtures/dashboard.html",
+    "findings": 8,
+    "rejected": 3,
+    "costUsd": 0.0019337999999999998,
+    "modelSource": "recording"
+  },
+  {
+    "id": "clean",
+    "title": "Clean trail blog (control page)",
+    "url": "/fixtures/clean.html",
+    "findings": 0,
+    "rejected": 7,
+    "costUsd": 0.001413,
+    "modelSource": "recording"
+  }
+]

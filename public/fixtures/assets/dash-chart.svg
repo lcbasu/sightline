@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300">
+  <rect width="720" height="300" fill="#ffffff"/>
+  <text x="24" y="36" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#111827">p95 latency spiked to 840 ms at 14:00</text>
+  <g stroke="#e5e7eb"><line x1="60" y1="80" x2="700" y2="80"/><line x1="60" y1="150" x2="700" y2="150"/><line x1="60" y1="220" x2="700" y2="220"/></g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4b5563">
+    <text x="16" y="84">900</text><text x="16" y="154">500</text><text x="16" y="224">100</text>
+    <text x="60" y="270">10:00</text><text x="220" y="270">12:00</text><text x="380" y="270">14:00</text><text x="540" y="270">16:00</text>
+  </g>
+  <polyline fill="none" stroke="#2563eb" stroke-width="4" points="60,215 140,210 220,212 300,200 360,150 400,86 440,160 520,205 600,210 700,208"/>
+  <circle cx="400" cy="86" r="7" fill="#dc2626"/>
+</svg>

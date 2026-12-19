@@ -7,3 +7,4 @@ film/out/
 film/vo/
 *.log
 .DS_Store
+.claude/

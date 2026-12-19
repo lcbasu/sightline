@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open an account · Northwind Credit Union</title>
+<!-- Sightline test fixture. Deliberately contains accessibility failures (marked data-gt). -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #eef2f7; color: #0f172a; }
+  .top { background: #0b3d91; color: #fff; padding: 18px 48px; font-size: 20px; font-weight: 700; }
+  main { display: grid; grid-template-columns: 1fr 460px; gap: 48px; padding: 48px; max-width: 1180px; margin: 0 auto; }
+  .pitch h1 { font-size: 40px; margin: 0 0 16px; line-height: 1.15; }
+  .pitch p { font-size: 18px; line-height: 1.6; color: #334155; }
+  .pitch ul { font-size: 17px; line-height: 1.9; color: #1e293b; padding-left: 20px; }
+  form { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
+  form h2 { margin: 0 0 20px; font-size: 24px; }
+  .field { margin-bottom: 18px; }
+  label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #0f172a; }
+  label.req { color: #dc2626; }
+  input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 10px; }
+  input.bad { border: 2px solid #dc2626; }
+  .pw { position: relative; }
+  .pw button { position: absolute; right: 8px; top: 7px; width: 32px; height: 32px; border: 0; background: transparent; cursor: pointer; }
+  .help { font-size: 13px; color: #a3a3a3; margin: 6px 0 0; }
+  .submit { width: 100%; padding: 14px; font-size: 17px; font-weight: 700; color: #fff; background: #0b3d91; border: 0; border-radius: 10px; cursor: pointer; }
+  .terms { font-size: 14px; color: #334155; margin-top: 16px; }
+  .terms a { color: #0b3d91; }
+</style>
+</head>
+<body>
+<div class="top">Northwind Credit Union</div>
+<main>
+  <section class="pitch">
+    <h1>Open a free checking account in five minutes</h1>
+    <p>No monthly fees, early direct deposit, and 55,000 surcharge-free ATMs.</p>
+    <ul><li>FDIC-insured up to $250,000</li><li>Real people on the phone, 24/7</li><li>Get paid up to two days early</li></ul>
+  </section>
+  <form action="#" novalidate>
+    <h2>Create your account</h2>
+    <div class="field"><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+    <div class="field"><label for="email" class="req" data-gt="signup-email-label">Email</label><input id="email" type="email" autocomplete="email">
+      <p class="help" data-gt="signup-help">We never share your email with anyone.</p></div>
+    <div class="field"><label for="pass" class="req" data-gt="signup-pass-label">Password</label>
+      <div class="pw"><input id="pass" type="password" autocomplete="new-password"><button type="button" data-gt="signup-showpw"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+    <div class="field"><label for="phone">Mobile number</label><input id="phone" class="bad" type="tel" value="555-01" data-gt="signup-phone"></div>
+    <div class="field"><label for="company">Employer (optional)</label><input id="company"></div>
+    <button class="submit" type="submit">Create account</button>
+    <p class="terms">By continuing you agree to our terms. <a href="/legal/terms" data-gt="signup-terms">Click here</a> to read them.</p>
+  </form>
+</main>
+</body>
+</html>
