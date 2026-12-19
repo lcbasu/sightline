@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sightline · film</title>
+<!-- HTML scenes for the submission video. Every frame is a pure function of t: window.seek(t).
+     Render with render4k.mjs (copied from ~/Developer/sundial-film) after the live run. -->
+<style>
+@font-face { font-family: "Inter"; src: url(assets/fonts/inter-latin-var.woff2); font-weight: 100 900; }
+:root { --paper:#fbfaf6; --ink:#17130f; --muted:#57504a; --line:#e6e0d6; --hi:#ffe27a; --mag:#d4007a; --good:#14532d; --good-bg:#dcfce7; --bad:#8a1c0c; --bad-bg:#fde8e2; --tf:#0b1f3a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1920px; height:1080px; overflow:hidden; background:var(--paper); }
+body { font-family: Inter, "Segoe UI", Roboto, sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+.serif { font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
+.scene { position:absolute; inset:0; opacity:0; }
+.title { position:absolute; left:110px; top:90px; font:600 64px/1.08 "Iowan Old Style",Palatino,Georgia,serif; letter-spacing:-0.02em; max-width:1300px; }
+.title mark { background:linear-gradient(transparent 58%, var(--hi) 58%); color:inherit; }
+.shot { position:absolute; border-radius:18px; overflow:hidden; box-shadow:0 0 0 1px rgba(23,19,15,.08), 0 24px 60px rgba(23,19,15,.14); background:#fff; }
+.shot img { display:block; width:100%; }
+.badge { position:absolute; padding:14px 22px; border-radius:14px; font:700 30px Inter, sans-serif; }
+.ok { background:var(--good-bg); color:var(--good); }
+.no { background:var(--bad-bg); color:var(--bad); }
+.markbox { position:absolute; border:3px solid var(--mag); border-radius:6px; }
+.markbox b { position:absolute; left:-3px; top:-30px; background:var(--mag); color:#fff; font:700 20px Inter; padding:2px 8px; border-radius:6px 6px 6px 0; }
+.card { position:absolute; background:#fff; border-radius:20px; padding:28px 32px; box-shadow:0 0 0 1px rgba(23,19,15,.08), 0 18px 48px rgba(23,19,15,.12); }
+.api { background:var(--tf); color:#e8eefc; font:500 23px/1.6 ui-monospace, Menlo, monospace; }
+.api .k { color:#8fb3ff; } .api .s { color:#ffd38a; }
+.chip { position:absolute; padding:14px 20px; border-radius:14px; background:#fff; font:600 28px Inter; box-shadow:0 0 0 2px var(--mag), 0 10px 30px rgba(23,19,15,.12); white-space:nowrap; }
+.lane { position:absolute; width:420px; height:120px; border-radius:18px; background:#f3efe7; display:grid; place-items:center; font:700 34px Inter; }
+.diff { position:absolute; background:#17130f; color:#f5f1ea; border-radius:16px; padding:22px 26px; font:500 26px/1.6 ui-monospace, Menlo, monospace; white-space:pre; }
+.diff .d { color:#ffb4a8; } .diff .a { color:#b9f5c8; }
+.meter { position:absolute; display:flex; gap:24px; }
+.meter div { background:#fff; border-radius:18px; padding:24px 30px; min-width:300px; box-shadow:0 0 0 1px rgba(23,19,15,.08); }
+.meter b { display:block; font:600 64px "Iowan Old Style",Palatino,Georgia,serif; }
+.meter span { font-size:26px; color:var(--muted); }
+.livebox { position:absolute; left:110px; top:90px; width:1700px; height:900px; border-radius:22px; background:#111; color:#fff; display:grid; place-items:center; font:600 40px Inter; }
+.logo { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:36px; font:700 120px "Iowan Old Style",Palatino,Georgia,serif; }
+.sub { position:absolute; left:0; right:0; text-align:center; font:500 40px Inter; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- hook -->
+  <section class="scene" id="s-hook">
+    <div class="shot" id="hook-shot" style="left:110px; top:90px; width:1100px"><img src="assets/cafe.jpg" alt=""></div>
+    <div class="badge ok" id="hook-badge" style="left:1290px; top:180px">Linter: 0 critical issues</div>
+    <div id="hook-marks"></div>
+    <div class="badge no" id="hook-no" style="left:1290px; top:300px">Screen reader: "button. button."</div>
+  </section>
+  <!-- miss -->
+  <section class="scene" id="s-miss">
+    <h2 class="title" id="miss-t">What linters <mark>can't see</mark></h2>
+    <div class="shot" id="miss-1" style="left:110px; top:330px; width:520px; height:300px"><img src="assets/cafe.jpg" alt="" style="width:1280px; margin:-110px 0 0 -620px"></div>
+    <div class="shot" id="miss-2" style="left:700px; top:330px; width:520px; height:300px"><img src="assets/cafe.jpg" alt="" style="width:1000px; margin:-500px 0 0 -40px"></div>
+    <div class="shot" id="miss-3" style="left:1290px; top:330px; width:520px; height:300px; display:grid; place-items:center; gap:18px">
+      <div style="display:flex; gap:28px"><i style="width:44px;height:44px;border-radius:50%;background:#16a34a;display:block"></i><i style="width:44px;height:44px;border-radius:50%;background:#f59e0b;display:block"></i><i style="width:44px;height:44px;border-radius:50%;background:#dc2626;display:block"></i></div>
+    </div>
+    <p class="sub" id="miss-c" style="top:700px">Text on photos · pictures of words · colour-only status</p>
+  </section>
+  <!-- brand -->
+  <section class="scene" id="s-brand">
+    <div class="logo" id="brand-logo">
+      <svg width="170" height="170" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="9" fill="#17130f"/><path id="eye" d="M7 17c2.8-5 6.2-7.5 10-7.5S24.2 12 27 17c-2.8 5-6.2 7.5-10 7.5S9.8 22 7 17z" fill="none" stroke="#ffd84d" stroke-width="2.2"/><circle cx="17" cy="17" r="3.6" fill="#ffd84d"/><rect x="21" y="5" width="9" height="7" rx="2" fill="#d4007a"/></svg>
+      <span>Sightline</span>
+    </div>
+    <p class="sub" id="brand-sub" style="top:700px">Accessibility audits that look at the page</p>
+  </section>
+  <!-- look -->
+  <section class="scene" id="s-look">
+    <div class="shot" style="left:110px; top:90px; width:900px"><img src="assets/cafe.jpg" alt=""></div>
+    <div id="look-marks"></div>
+    <div class="card api" id="look-api" style="left:1080px; top:220px; width:730px">
+      <div>POST <span class="s">api.tokenfactory.nebius.com</span>/v1/chat/completions</div>
+      <div><span class="k">model</span>: <span class="s">nvidia/Nemotron-3.5-Super-VL</span></div>
+      <div><span class="k">image</span>: marked screenshot</div>
+      <div><span class="k">text</span>: table of 23 marks</div>
+      <div><span class="k">response_format</span>: json_schema</div>
+    </div>
+  </section>
+  <!-- claims -->
+  <section class="scene" id="s-claims">
+    <div class="shot" style="left:110px; top:90px; width:900px"><img src="assets/cafe.jpg" alt=""></div>
+    <div class="chip" id="c1" style="left:1080px; top:200px">#5 magnifier icon → "Search"</div>
+    <div class="chip" id="c2" style="left:1080px; top:330px">#9 headline lost in the sky</div>
+    <div class="chip" id="c3" style="left:1080px; top:460px">#12 "WINTER SALE · 30% OFF"</div>
+    <div class="chip" id="c4" style="left:1080px; top:590px">#7 account icon unnamed</div>
+  </section>
+  <!-- prove -->
+  <section class="scene" id="s-prove">
+    <h2 class="title">Every claim <mark>must be proven</mark></h2>
+    <div class="lane" id="l1" style="left:110px; top:330px">DOM</div>
+    <div class="lane" id="l2" style="left:750px; top:330px">Styles</div>
+    <div class="lane" id="l3" style="left:1390px; top:330px">Pixels</div>
+    <div class="badge no" id="prove-m" style="left:1290px; top:640px">measured 1.3 : 1 · needs 3 : 1</div>
+    <div class="chip" id="prove-c" style="left:110px; top:520px">#9 headline lost in the sky</div>
+  </section>
+  <!-- reject -->
+  <section class="scene" id="s-reject">
+    <h2 class="title">Unproven claims are <mark>dropped</mark></h2>
+    <div class="card" id="r1" style="left:110px; top:320px; width:820px; font:600 30px/1.5 Inter">#7 account icon unnamed<br><span style="color:var(--muted)">→ DOM already names it "Your account"</span></div>
+    <div class="card" id="r2" style="left:110px; top:520px; width:820px; font:600 30px/1.5 Inter">#10 subtitle low contrast<br><span style="color:var(--muted)">→ measured 10.1 : 1, passes</span></div>
+    <div class="card" id="r3" style="left:110px; top:720px; width:820px; font:600 30px/1.5 Inter">#8 photo contains the headline<br><span style="color:var(--muted)">→ that is real HTML text over the photo</span></div>
+    <div class="meter" style="left:1080px; top:420px"><div><b id="r-count">0 / 18</b><span>planted false claims caught</span></div></div>
+  </section>
+  <!-- fix -->
+  <section class="scene" id="s-fix">
+    <h2 class="title">A fix for <mark>every finding</mark></h2>
+    <div class="diff" id="f1" style="left:110px; top:300px"><span class="d">- &lt;button class="icon-btn"&gt;</span>
+<span class="a">+ &lt;button class="icon-btn" aria-label="Search"&gt;</span></div>
+    <div class="diff" id="f2" style="left:110px; top:500px"><span class="d">- &lt;img src="promo.svg" alt="banner"&gt;</span>
+<span class="a">+ &lt;img src="promo.svg" alt="Winter sale: 30% off all sourdough…"&gt;</span></div>
+    <div class="diff" id="f3" style="left:110px; top:700px"><span class="d">- section.hero &gt; h1 { }</span>
+<span class="a">+ section.hero &gt; h1 { background: rgb(42 33 28 / .72); }</span></div>
+    <div class="badge ok" id="f-by" style="left:1300px; top:170px">nvidia/Nemotron-3_5-Lightning</div>
+  </section>
+  <!-- live: replaced by the screen capture of the deployed app (see docs/film-plan.html) -->
+  <section class="scene" id="s-live">
+    <div class="livebox" id="live-box">LIVE CAPTURE · sightline.lokesh-4ec.workers.dev</div>
+  </section>
+  <!-- cost -->
+  <section class="scene" id="s-cost">
+    <h2 class="title">Cheap enough to <mark>run on every deploy</mark></h2>
+    <div class="meter" id="cost-m" style="left:110px; top:380px">
+      <div><b>≈4.2k</b><span>Super VL prompt tokens</span></div>
+      <div><b>≈1.3k</b><span>completion tokens</span></div>
+      <div><b>$0.002</b><span>per audit</span></div>
+      <div><b>$0.50</b><span>hard daily cap</span></div>
+    </div>
+  </section>
+  <!-- impact -->
+  <section class="scene" id="s-impact">
+    <h2 class="title">Findings you can trust. <mark>Fixes you can ship.</mark></h2>
+    <div class="card" id="imp-issue" style="left:110px; top:330px; width:1100px; font:500 30px/1.6 Inter">
+      <b class="serif" style="font-size:40px">Accessibility audit: Ember &amp; Oat</b><br>8 verified WCAG 2.2 failures · 5 claims rejected<br>
+      <span style="color:var(--muted)">4.1.2 · 1.4.3 · 1.1.1 · 2.4.9, each with a diff</span>
+    </div>
+    <div class="badge ok" id="imp-eaa" style="left:1290px; top:350px">European Accessibility Act<br>in force since 28 June 2025</div>
+  </section>
+  <!-- close -->
+  <section class="scene" id="s-close">
+    <div class="logo"><svg width="150" height="150" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="9" fill="#17130f"/><path d="M7 17c2.8-5 6.2-7.5 10-7.5S24.2 12 27 17c-2.8 5-6.2 7.5-10 7.5S9.8 22 7 17z" fill="none" stroke="#ffd84d" stroke-width="2.2"/><circle cx="17" cy="17" r="3.6" fill="#ffd84d"/><rect x="21" y="5" width="9" height="7" rx="2" fill="#d4007a"/></svg><span>Sightline</span></div>
+    <p class="sub" style="top:690px">sightline.lokesh-4ec.workers.dev · github.com/lcbasu/sightline</p>
+    <p class="sub" style="top:760px; font-size:32px">Built on Nebius Token Factory with NVIDIA Nemotron</p>
+  </section>
+</div>
+<script src="vo/durations.js" onerror="void 0"></script>
+<script src="script-durations.js"></script>
+<script src="marks.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

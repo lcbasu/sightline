@@ -102,6 +102,11 @@ The Worker uses Workers static assets (UI, examples, fixtures), Browser Renderin
 
 Sightline covers a subset of WCAG 2.2 (1.1.1, 1.4.1, 1.4.3, 2.4.3, 2.4.4/2.4.9, 4.1.2) on one 1280px viewport, top 2,400px. It does not test keyboard traps, screen-reader output, motion or mobile layouts, and it does not replace testing with disabled people.
 
+## Docs
+
+- `docs/submission.html`: Devpost fields, architecture, results, feedback drafts
+- `docs/film-plan.html`: video script, scenes (`film/`), render steps
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).

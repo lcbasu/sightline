@@ -1,0 +1,2 @@
+// Finding boxes from public/examples/cafe.json (page px, 1280 wide), labelled with the mark number the model sees.
+window.MARKS = [[5, 1092, 18, 40, 40, "unnamed_control"], [6, 1142, 18, 40, 40, "unnamed_control"], [23, 48, 1130, 1184, 15, "low_contrast"], [9, 640, 197, 560, 114, "low_contrast"], [12, 48, 633, 1100, 180, "image_of_text"], [15, 73, 976, 83, 18, "ambiguous_link"], [18, 476, 976, 83, 18, "ambiguous_link"], [21, 878, 976, 83, 18, "ambiguous_link"]];

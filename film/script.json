@@ -1,0 +1,83 @@
+{
+  "voice": "Rachelle (ElevenLabs eleven_v3, G3Il95iGz0lclzMySk7L)",
+  "speed": 1.0,
+  "style": {
+    "background": "#fbfaf6",
+    "ink": "#17130f",
+    "highlight": "#ffe27a",
+    "marks": "#d4007a",
+    "good": "#14532d",
+    "bad": "#8a1c0c",
+    "display": "Iowan Old Style / Palatino",
+    "sans": "Inter / system",
+    "safe": "110px sides, 90px top/bottom at 1080p",
+    "donts": "no tilt, no bounce, no text under 26px, never repeat the voiceover word for word on screen"
+  },
+  "numbers_to_confirm_after_live_run": [
+    "eighteen planted claims caught",
+    "about five thousand tokens",
+    "a fifth of a cent"
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "line": "This bakery page passes the linter. A blind customer still can't find the search button.",
+      "shows": "The bakery fixture; a linter badge reads 'no critical issues'; the icon buttons pulse, unnamed."
+    },
+    {
+      "id": "miss",
+      "line": "Linters read code. They can't see white text on a bright photo, or a sale banner that is only a picture of words.",
+      "shows": "Three crops slide in: hero headline on the sky, the WINTER SALE banner, three coloured status dots."
+    },
+    {
+      "id": "brand",
+      "line": "Sightline looks at the page.",
+      "shows": "The Sightline mark; the eye opens over the screenshot."
+    },
+    {
+      "id": "look",
+      "line": "It renders the page, numbers every element, and sends one screenshot to NVIDIA Nemotron three point five Super V L, on Nebius Token Factory.",
+      "shows": "Magenta marks appear on every element; an API card shows api.tokenfactory.nebius.com, model nvidia/Nemotron-3.5-Super-VL, response_format json_schema."
+    },
+    {
+      "id": "claims",
+      "line": "The model says what it sees. This icon means search. This headline is lost in the sky. This banner says thirty percent off.",
+      "shows": "Claim chips fly from the model card onto marks 5, 9 and 12, each with the model's words."
+    },
+    {
+      "id": "prove",
+      "line": "But vision models invent things. So every claim is checked against the DOM, the styles, and the real pixels behind the text.",
+      "shows": "The verifier gate: each chip passes through DOM, Styles, Pixels lanes; the headline shows 'measured 1.3:1, needs 3:1'."
+    },
+    {
+      "id": "reject",
+      "line": "What it can't prove is dropped, with the reason. On our test pages, it caught every one of eighteen planted false claims.",
+      "shows": "Rejected chips fall into a tray with reasons ('already named Your account', 'measured 10:1, passes'); counter ticks to 18 of 18."
+    },
+    {
+      "id": "fix",
+      "line": "Then Nemotron three point five Lightning, a small fast model on the same Token Factory API, writes a fix for every finding.",
+      "shows": "Diff cards: aria-label=\"Search\", alt text with the sale wording, a scrim for the headline."
+    },
+    {
+      "id": "live",
+      "line": "Here it is, live, on the W three C's famous inaccessible demo site.",
+      "shows": "Screen capture of the deployed app: paste URL, spinner, report with pins, Token Factory tokens and cost meter."
+    },
+    {
+      "id": "cost",
+      "line": "One audit is about five thousand tokens, a fifth of a cent. A hard daily budget keeps the public demo safe.",
+      "shows": "Meter: tokens split Super VL vs Lightning, cached tokens, cost; the Durable Object budget bar."
+    },
+    {
+      "id": "impact",
+      "line": "The European Accessibility Act is now in force. Sightline gives teams findings they can trust, and fixes they can ship.",
+      "shows": "EU stars and a GitHub issue filled with verified findings and diffs."
+    },
+    {
+      "id": "close",
+      "line": "Sightline. Accessibility audits that look at the page.",
+      "shows": "Mark, name, demo URL and github.com/lcbasu/sightline; 'Built on Nebius Token Factory with NVIDIA Nemotron'."
+    }
+  ]
+}
