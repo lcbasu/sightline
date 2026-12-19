@@ -1,0 +1,32 @@
+{
+  "_about": "Intended WCAG failures in public/fixtures/*.html, keyed by data-gt. Each maps to the finding types that count as a correct hit. Any finding not listed here is a false positive.",
+  "cafe": {
+    "cafe-search": ["unnamed_control"],
+    "cafe-cart": ["unnamed_control"],
+    "cafe-hero-title": ["low_contrast"],
+    "cafe-promo": ["image_of_text"],
+    "cafe-more-1": ["ambiguous_link"],
+    "cafe-more-2": ["ambiguous_link"],
+    "cafe-more-3": ["ambiguous_link"],
+    "cafe-fine": ["low_contrast"]
+  },
+  "signup": {
+    "signup-email-label": ["color_only"],
+    "signup-pass-label": ["color_only"],
+    "signup-phone": ["color_only"],
+    "signup-showpw": ["unnamed_control"],
+    "signup-help": ["low_contrast"],
+    "signup-terms": ["ambiguous_link"]
+  },
+  "dashboard": {
+    "dash-nav-overview": ["reading_order"],
+    "dash-ack": ["reading_order"],
+    "dash-updated": ["low_contrast"],
+    "dash-filter": ["unnamed_control"],
+    "dash-dot-1": ["color_only"],
+    "dash-dot-2": ["color_only"],
+    "dash-dot-3": ["color_only"],
+    "dash-chart": ["meaningful_image_hidden", "image_of_text"]
+  },
+  "clean": {}
+}

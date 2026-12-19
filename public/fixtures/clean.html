@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Field Notes · Trail journal</title>
+<!-- Sightline test fixture. Built to pass: any finding here is a false positive. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; color: #1f2937; background: #ffffff; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; }
+  .logo { font-size: 22px; font-weight: 700; color: #064e3b; }
+  nav a { margin-left: 22px; color: #065f46; font-size: 15px; }
+  .search { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #9ca3af; border-radius: 999px; background: #fff; font-size: 15px; color: #1f2937; }
+  .hero { position: relative; height: 460px; background: #0f2a24 url(assets/clean-hero.svg) center / cover no-repeat; }
+  .hero h1 { position: absolute; left: 48px; top: 120px; margin: 0; width: 720px; font-size: 52px; line-height: 1.1; color: #ffffff; }
+  .hero p { position: absolute; left: 48px; top: 260px; margin: 0; width: 600px; font-size: 20px; line-height: 1.5; color: #ecfdf5; }
+  .posts { display: grid; grid-template-columns: 560px 1fr; gap: 40px; padding: 40px 48px; }
+  .posts img { width: 100%; display: block; border-radius: 12px; }
+  .posts h2 { margin: 0 0 10px; font-size: 28px; }
+  .posts p { font-size: 17px; line-height: 1.6; color: #374151; }
+  .posts a { color: #065f46; font-weight: 700; }
+  .subscribe { padding: 0 48px 48px; }
+  .subscribe label { display: block; font-weight: 700; margin-bottom: 6px; }
+  .subscribe input { padding: 10px 12px; font-size: 16px; border: 1px solid #6b7280; border-radius: 8px; width: 320px; }
+  .subscribe button { padding: 11px 18px; font-size: 16px; font-weight: 700; color: #fff; background: #065f46; border: 0; border-radius: 8px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Field Notes</div>
+  <nav aria-label="Main"><a href="/trails">Trails</a><a href="/gear">Gear guides</a><a href="/about">About</a></nav>
+  <button class="search" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
+</header>
+<section class="hero" data-gt="clean-hero-bg">
+  <h1>Notes from the high ridges</h1>
+  <p>Honest trail reports, maps and gear advice from three seasons on the Cascades.</p>
+</section>
+<section class="posts">
+  <img src="assets/clean-trail.svg" alt="Map of the Ridge Loop, 12 km, climbing through two passes">
+  <div>
+    <h2>Ridge Loop in late October</h2>
+    <p>Twelve kilometres, two passes and the first snow of the year. Here is what we packed, where we camped, and the one junction that is easy to miss.</p>
+    <a href="/trails/ridge-loop">Read the Ridge Loop trail report</a>
+  </div>
+</section>
+<section class="subscribe">
+  <form action="#"><label for="em">Email for the monthly digest</label><input id="em" type="email" autocomplete="email"><button type="submit">Subscribe</button></form>
+</section>
+</body>
+</html>

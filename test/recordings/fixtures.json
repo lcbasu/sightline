@@ -1,0 +1,124 @@
+{
+  "_provenance": "HAND-AUTHORED stand-ins for Token Factory responses, written before an API key existed. They imitate the response shape of nvidia/Nemotron-3.5-Super-VL and nvidia/Nemotron-3_5-Lightning and include deliberate hallucinations so the verifier is exercised. Token counts are estimates. Replace with real responses via `npm run record` (needs NEBIUS_API_KEY).",
+  "cafe/vision": {
+    "usage": { "prompt_tokens": 4180, "completion_tokens": 690, "cached_tokens": 0 },
+    "ms": 6400,
+    "content": {
+      "claims": [
+        { "type": "unnamed_control", "element": "@gt:cafe-search", "evidence": "Round button with a magnifying-glass icon and no visible text.", "suggested_label": "Search", "confidence": 0.93 },
+        { "type": "unnamed_control", "element": "@gt:cafe-cart", "evidence": "Round button with a shopping-cart icon and no visible text.", "suggested_label": "Open cart", "confidence": 0.9 },
+        { "type": "unnamed_control", "element": "@name:Your account", "evidence": "Person icon button with no visible text.", "suggested_label": "Account", "confidence": 0.6 },
+        { "type": "low_contrast", "element": "@gt:cafe-hero-title", "evidence": "White headline sits on the pale, sunlit right half of the photo.", "confidence": 0.88 },
+        { "type": "low_contrast", "element": "@name:Wild-yeast loaves, laminated pastries and good coffee on Elm Street since 2009.", "evidence": "Light text over a photo.", "confidence": 0.45 },
+        { "type": "image_of_text", "element": "@gt:cafe-promo", "evidence": "Orange banner whose offer is rendered as pixels.", "visible_text": "WINTER SALE · 30% OFF. All sourdough loaves until 31 January. Code: CRUST30", "confidence": 0.95 },
+        { "type": "image_of_text", "element": "@gt:cafe-hero-bg", "evidence": "Hero photo contains the headline.", "visible_text": "Slow-proofed bread, baked at dawn", "confidence": 0.5 },
+        { "type": "ambiguous_link", "element": "@gt:cafe-more-1", "evidence": "\"Read more\" under the Country sourdough card.", "suggested_label": "Read more about country sourdough", "confidence": 0.86 },
+        { "type": "ambiguous_link", "element": "@gt:cafe-more-2", "evidence": "\"Read more\" under the Cardamom knots card.", "suggested_label": "Read more about cardamom knots", "confidence": 0.86 },
+        { "type": "ambiguous_link", "element": "@gt:cafe-more-3", "evidence": "\"Read more\" under the Seeded rye card.", "suggested_label": "Read more about seeded rye", "confidence": 0.86 },
+        { "type": "color_only", "element": "@gt:cafe-more-1", "evidence": "Links are distinguished by their rust colour.", "confidence": 0.4 },
+        { "type": "low_contrast", "element": "@gt:cafe-fine", "evidence": "Pale grey fine print on cream.", "confidence": 0.8 },
+        { "type": "unnamed_control", "element": 99, "evidence": "Hamburger menu in the corner.", "suggested_label": "Menu", "confidence": 0.55 }
+      ],
+      "visual_order": ["@name:Menu", "@name:Our story", "@name:Visit", "@gt:cafe-search", "@gt:cafe-cart", "@name:Your account", "@name:See today's bakes", "@gt:cafe-more-1", "@gt:cafe-more-2", "@gt:cafe-more-3"]
+    }
+  },
+  "cafe/patch": {
+    "usage": { "prompt_tokens": 920, "completion_tokens": 610, "cached_tokens": 0 },
+    "ms": 2100,
+    "content": {
+      "patches": [
+        { "id": "unnamed_control-{gt:cafe-search}", "after": "<button class=\"icon-btn\" aria-label=\"Search\">", "note": "Name the icon button; also add aria-hidden=\"true\" to the SVG." },
+        { "id": "unnamed_control-{gt:cafe-cart}", "after": "<button class=\"icon-btn\" aria-label=\"Open cart\">", "note": "Name the icon button; include the item count in the label if you show one." },
+        { "id": "low_contrast-{gt:cafe-hero-title}", "after": "section.hero > h1 {\n  background: rgb(42 33 28 / 0.72);\n  padding: .1em .3em;\n  box-decoration-break: clone;\n}", "note": "A dark scrim behind the headline keeps it readable over the bright part of the photo." },
+        { "id": "image_of_text-{gt:cafe-promo}", "after": "<img src=\"assets/cafe-promo.svg\" alt=\"Winter sale: 30% off all sourdough loaves until 31 January. Code CRUST30.\">", "note": "The alt text now carries the offer; better still, render the offer as HTML text." },
+        { "id": "ambiguous_link-{gt:cafe-more-1}", "after": "<a href=\"/bakes/sourdough\">Read more<span class=\"visually-hidden\"> about country sourdough</span></a>", "note": "Keeps the visual design; screen readers hear the destination." },
+        { "id": "ambiguous_link-{gt:cafe-more-2}", "after": "<a href=\"/bakes/cardamom\">Read more<span class=\"visually-hidden\"> about cardamom knots</span></a>", "note": "Keeps the visual design; screen readers hear the destination." },
+        { "id": "ambiguous_link-{gt:cafe-more-3}", "after": "<a href=\"/bakes/rye\">Read more<span class=\"visually-hidden\"> about seeded rye</span></a>", "note": "Keeps the visual design; screen readers hear the destination." }
+      ]
+    }
+  },
+  "signup/vision": {
+    "usage": { "prompt_tokens": 3620, "completion_tokens": 560, "cached_tokens": 0 },
+    "ms": 5800,
+    "content": {
+      "claims": [
+        { "type": "color_only", "element": "@gt:signup-email-label", "evidence": "The Email label is red while Full name is black; red appears to mean required.", "confidence": 0.84 },
+        { "type": "color_only", "element": "@gt:signup-pass-label", "evidence": "The Password label is red like Email, implying required by colour only.", "confidence": 0.82 },
+        { "type": "color_only", "element": "@gt:signup-phone", "evidence": "The mobile number field has a red border signalling an error, with no message.", "confidence": 0.8 },
+        { "type": "color_only", "element": "@name:Employer (optional)", "evidence": "Label colour differs.", "confidence": 0.3 },
+        { "type": "unnamed_control", "element": "@gt:signup-showpw", "evidence": "Eye icon inside the password field with no text.", "suggested_label": "Show password", "confidence": 0.92 },
+        { "type": "unnamed_control", "element": "@name:Email", "evidence": "Email field.", "confidence": 0.35 },
+        { "type": "low_contrast", "element": "@gt:signup-help", "evidence": "Light grey helper text under the email field.", "confidence": 0.78 },
+        { "type": "low_contrast", "element": "@name:Create account", "evidence": "White text on blue button.", "confidence": 0.3 },
+        { "type": "ambiguous_link", "element": "@gt:signup-terms", "evidence": "\"Click here\" in the terms sentence.", "suggested_label": "Read the account terms", "confidence": 0.9 }
+      ],
+      "visual_order": ["@name:Full name", "@name:Email", "@name:Password", "@gt:signup-showpw", "@name:Mobile number", "@name:Employer (optional)", "@name:Create account", "@gt:signup-terms"]
+    }
+  },
+  "signup/patch": {
+    "usage": { "prompt_tokens": 780, "completion_tokens": 520, "cached_tokens": 0 },
+    "ms": 1900,
+    "content": {
+      "patches": [
+        { "id": "unnamed_control-{gt:signup-showpw}", "after": "<button type=\"button\" aria-label=\"Show password\" aria-pressed=\"false\">", "note": "Name the toggle and expose its state with aria-pressed." },
+        { "id": "color_only-{gt:signup-email-label}", "after": "<label for=\"email\" class=\"req\">Email <span aria-hidden=\"true\">*</span><span class=\"visually-hidden\">(required)</span></label>", "note": "Add a non-colour cue and set required on the input." },
+        { "id": "color_only-{gt:signup-pass-label}", "after": "<label for=\"pass\" class=\"req\">Password <span aria-hidden=\"true\">*</span><span class=\"visually-hidden\">(required)</span></label>", "note": "Add a non-colour cue and set required on the input." },
+        { "id": "color_only-{gt:signup-phone}", "after": "<input id=\"phone\" class=\"bad\" type=\"tel\" value=\"555-01\" aria-invalid=\"true\" aria-describedby=\"phone-err\">\n<p id=\"phone-err\" class=\"error\">Enter a 10-digit mobile number.</p>", "note": "State the error in text and link it to the field." },
+        { "id": "ambiguous_link-{gt:signup-terms}", "after": "<a href=\"/legal/terms\">Read the account terms</a>", "note": "The link now says where it goes." }
+      ]
+    }
+  },
+  "dashboard/vision": {
+    "usage": { "prompt_tokens": 3910, "completion_tokens": 640, "cached_tokens": 0 },
+    "ms": 6100,
+    "content": {
+      "claims": [
+        { "type": "color_only", "element": "@gt:dash-dot-1", "evidence": "Green dot next to API gateway is the only status indicator.", "confidence": 0.9 },
+        { "type": "color_only", "element": "@gt:dash-dot-2", "evidence": "Amber dot next to Message queue is the only status indicator.", "confidence": 0.9 },
+        { "type": "color_only", "element": "@gt:dash-dot-3", "evidence": "Red dot next to Email delivery is the only status indicator.", "confidence": 0.9 },
+        { "type": "color_only", "element": "@name:Escalate", "evidence": "Red button.", "confidence": 0.35 },
+        { "type": "meaningful_image_hidden", "element": "@gt:dash-chart", "evidence": "Line chart with a red marker at the peak.", "description": "Latency chart: p95 latency spiked to 840 ms at 14:00 and recovered by 15:00.", "confidence": 0.9 },
+        { "type": "unnamed_control", "element": "@gt:dash-filter", "evidence": "Funnel icon button with no text.", "suggested_label": "Filter services", "confidence": 0.88 },
+        { "type": "unnamed_control", "element": "@name:Refresh", "evidence": "Circular arrow icon.", "suggested_label": "Refresh", "confidence": 0.5 },
+        { "type": "low_contrast", "element": "@gt:dash-updated", "evidence": "Very light grey timestamp under the title.", "confidence": 0.82 },
+        { "type": "low_contrast", "element": "@name:Escalate", "evidence": "White on red.", "confidence": 0.3 }
+      ],
+      "visual_order": ["@name:Overview", "@name:Incidents", "@name:Settings", "@name:Refresh", "@gt:dash-filter", "@gt:dash-tool-settings", "@name:Escalate", "@gt:dash-ack"]
+    }
+  },
+  "dashboard/patch": {
+    "usage": { "prompt_tokens": 840, "completion_tokens": 560, "cached_tokens": 0 },
+    "ms": 2000,
+    "content": {
+      "patches": [
+        { "id": "unnamed_control-{gt:dash-filter}", "after": "<button class=\"tool\" aria-label=\"Filter services\">", "note": "Name the icon button." },
+        { "id": "meaningful_image_hidden-{gt:dash-chart}", "after": "<img src=\"assets/dash-chart.svg\" alt=\"Latency chart: p95 latency spiked to 840 ms at 14:00, back under 200 ms by 15:00.\">", "note": "Describe the takeaway, not every point; link a data table for detail." },
+        { "id": "color_only-{gt:dash-dot-1}", "after": "<span class=\"dot ok\" aria-hidden=\"true\"></span> Operational", "note": "Add a status word next to the dot." },
+        { "id": "color_only-{gt:dash-dot-2}", "after": "<span class=\"dot warn\" aria-hidden=\"true\"></span> Degraded", "note": "Add a status word next to the dot." },
+        { "id": "color_only-{gt:dash-dot-3}", "after": "<span class=\"dot down\" aria-hidden=\"true\"></span> Outage", "note": "Add a status word next to the dot." },
+        { "id": "reading_order-{gt:dash-nav-overview}", "after": "<a href=\"/overview\">", "note": "Remove tabindex from all three nav links; the DOM order already matches the screen." },
+        { "id": "reading_order-{gt:dash-ack}", "after": "<button>", "note": "Swap the two buttons in the DOM and drop flex-direction: row-reverse so focus follows the visual order." }
+      ]
+    }
+  },
+  "clean/vision": {
+    "usage": { "prompt_tokens": 3480, "completion_tokens": 410, "cached_tokens": 0 },
+    "ms": 5200,
+    "content": {
+      "claims": [
+        { "type": "unnamed_control", "element": "@name:Search", "evidence": "Search button with magnifier.", "suggested_label": "Search", "confidence": 0.4 },
+        { "type": "low_contrast", "element": "@name:Notes from the high ridges", "evidence": "White headline over a landscape photo.", "confidence": 0.5 },
+        { "type": "image_of_text", "element": "@name:Map of the Ridge Loop, 12 km, climbing through two passes", "evidence": "Map image with a title.", "visible_text": "Ridge Loop 12 km", "confidence": 0.7 },
+        { "type": "ambiguous_link", "element": "@name:Read the Ridge Loop trail report", "evidence": "Link at the end of the post.", "suggested_label": "Ridge Loop report", "confidence": 0.3 },
+        { "type": "meaningful_image_hidden", "element": "@gt:clean-hero-bg", "evidence": "Green mountain landscape behind the hero text.", "description": "Mountain ridges at dusk.", "confidence": 0.55 },
+        { "type": "color_only", "element": "@name:Trails", "evidence": "Green nav links.", "confidence": 0.3 },
+        { "type": "unnamed_control", "element": 42, "evidence": "Close button.", "confidence": 0.4 }
+      ],
+      "visual_order": ["@name:Trails", "@name:Gear guides", "@name:About", "@name:Search", "@name:Read the Ridge Loop trail report", "@name:Email for the monthly digest", "@name:Subscribe"]
+    }
+  },
+  "clean/patch": {
+    "usage": { "prompt_tokens": 0, "completion_tokens": 0, "cached_tokens": 0 },
+    "content": { "patches": [] }
+  }
+}

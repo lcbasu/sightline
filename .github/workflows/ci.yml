@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04  # Playwright 1.57 supports 24.04; ubuntu-latest is 26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Install headless Chromium
+        run: npx playwright-core install --with-deps chromium
+      - name: End-to-end tests (real browser, replayed Token Factory responses, no API key)
+        run: npm run test:e2e
+      - name: Fixture precision report
+        run: |
+          npm run eval | tee eval.txt
+          { echo '```'; cat eval.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Worker bundles
+        run: npx --yes wrangler@4 deploy --dry-run --outdir dist

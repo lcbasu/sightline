@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320">
+  <rect width="560" height="320" fill="#ecfdf5"/>
+  <path d="M0 260 L120 150 L200 210 L320 90 L430 190 L560 120 V320 H0Z" fill="#6ee7b7"/>
+  <path d="M40 300 C 160 250, 260 290, 520 220" stroke="#065f46" stroke-width="6" fill="none" stroke-dasharray="14 10"/>
+  <text x="24" y="44" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#064e3b">Ridge Loop · 12 km</text>
+</svg>

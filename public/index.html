@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sightline · Accessibility audits that look at the page</title>
+<meta name="description" content="Sightline renders a page, looks at it with NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory, and keeps only the WCAG 2.2 failures it can prove against the DOM and real pixels, each with a code fix.">
+<meta property="og:title" content="Sightline · Accessibility audits that look at the page">
+<meta property="og:description" content="Vision-model accessibility audits, verified against the DOM and measured pixels. Every finding comes with a fix.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Sightline home">
+    <svg class="mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="30" height="30" rx="9" fill="#17130f"/>
+      <path d="M7 17c2.8-5 6.2-7.5 10-7.5S24.2 12 27 17c-2.8 5-6.2 7.5-10 7.5S9.8 22 7 17z" fill="none" stroke="#ffd84d" stroke-width="2.2"/>
+      <circle cx="17" cy="17" r="3.6" fill="#ffd84d"/>
+      <rect x="21" y="5" width="9" height="7" rx="2" fill="#d4007a"/>
+      <text x="25.5" y="10.6" text-anchor="middle" font-family="Arial" font-weight="700" font-size="6" fill="#fff">1</text>
+    </svg>
+    <span>Sightline</span>
+  </a>
+  <p class="status" id="status" role="status" aria-live="polite">Checking live mode…</p>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Accessibility audits that <mark>look at the page</mark>.</h1>
+    <p class="lede">Linters read code. Sightline renders the page, looks at it with <strong>NVIDIA Nemotron 3.5 Super VL</strong> on <strong>Nebius Token Factory</strong>, and keeps only the WCAG 2.2 failures it can prove against the DOM and the real pixels. Each one comes with a fix.</p>
+
+    <form id="audit-form" class="audit-form" novalidate>
+      <label for="url">Page to audit</label>
+      <div class="row">
+        <input id="url" name="url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/pricing" required aria-describedby="url-hint url-error">
+        <button type="submit" id="go">Audit page</button>
+      </div>
+      <p id="url-hint" class="hint">Public pages only. One audit renders a 1280px viewport and costs well under a cent.</p>
+      <p id="url-error" class="error" role="alert"></p>
+    </form>
+
+    <div class="fixtures">
+      <p class="fixtures-title" id="fixtures-title">Or audit one of our deliberately broken test pages live:</p>
+      <ul aria-labelledby="fixtures-title">
+        <li><button type="button" class="chip" data-fixture="cafe">Bakery landing page</button></li>
+        <li><button type="button" class="chip" data-fixture="signup">Bank sign-up form</button></li>
+        <li><button type="button" class="chip" data-fixture="dashboard">Ops dashboard</button></li>
+        <li><button type="button" class="chip" data-fixture="clean">Clean page (should pass)</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Example audits</h2>
+    <p class="note" id="examples-note">Pre-computed so you can see results without spending credits.</p>
+    <ul id="example-list" class="example-list"></ul>
+  </section>
+
+  <section id="report" class="report" hidden aria-labelledby="report-title" tabindex="-1"></section>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How a finding earns its place</h2>
+    <ol class="steps">
+      <li><h3>Render</h3><p>Cloudflare Browser Rendering loads the page at 1280px. Sightline records every control, link, image and text block with its accessible name, colours and position.</p></li>
+      <li><h3>Look</h3><p>Nemotron 3.5 Super VL gets one screenshot with numbered marks and a table of those marks. It reports what it sees: icons without names, text lost in photos, colour-only status, images of text.</p></li>
+      <li><h3>Prove</h3><p>Each claim is checked against the DOM, computed styles and measured pixel contrast. Claims the verifier cannot confirm are dropped and shown with the reason.</p></li>
+      <li><h3>Fix</h3><p>Nemotron 3.5 Lightning writes a minimal HTML, CSS or ARIA patch per finding in one batched call. Exact colour fixes are computed, not guessed.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Built for the Nebius AI Builder Hackathon. Open source under the MIT licence: <a href="https://github.com/lcbasu/sightline">github.com/lcbasu/sightline</a>.</p>
+  <p>Sightline finds a subset of WCAG 2.2 failures. It does not replace testing with disabled people or a full manual audit.</p>
+</footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
