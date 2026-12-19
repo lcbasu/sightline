@@ -1,0 +1,31 @@
+{
+  "name": "sightline",
+  "version": "0.1.0",
+  "description": "Accessibility audits that look at the page: NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory, verified against the DOM and real pixels.",
+  "scripts": {
+    "test": "vitest run test/unit",
+    "build:ui": "esbuild src/ui/app.ts --bundle --format=esm --target=es2022 --minify --outfile=public/app.js",
+    "examples": "tsx scripts/build-examples.ts",
+    "eval": "tsx scripts/eval.ts",
+    "typecheck": "tsc -p .",
+    "test:e2e": "npm run build:ui && vitest run test/e2e",
+    "dev": "npm run build:ui && wrangler dev",
+    "deploy": "npm run build:ui && wrangler deploy",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "author": "Lokesh Basu",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.57.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@cloudflare/puppeteer": "^3.0.0"
+  },
+  "type": "module"
+}
